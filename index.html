@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio Vermelho</title>
+<link rel="stylesheet" href="css/estilo.css?v=16">
+</head>
+<body>
+<canvas id="tela"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="oculto">
+  <div id="barras">
+    <div class="barra"><span>VIDA</span><div class="trilho"><div id="bVida"></div></div></div>
+    <div class="barra"><span id="lFolego">FÔLEGO</span><div class="trilho"><div id="bFolego"></div></div></div>
+    <div class="barra" id="linhaTamanho"><span id="lTamanho">TAMANHO 1/3</span><div class="trilho"><div id="bTamanho"></div></div></div>
+    <div class="barra" id="linhaCasco"><span>CASCO</span><div class="trilho"><div id="bCasco"></div></div></div>
+  </div>
+  <div id="pontos">0</div>
+  <div id="objetivo"><b id="oTitulo"></b><span id="oTexto"></span></div>
+  <canvas id="radar" width="180" height="180"></canvas>
+  <div id="alvoBarco" class="oculto"><span id="aNome"></span><div class="trilho"><div id="aHp"></div></div></div>
+  <div id="mira" class="oculto"></div>
+  <div id="msgs"></div>
+  <div id="fala" class="oculto"><b id="fNome"></b><span id="fTexto"></span></div>
+  <div id="ajuda"></div>
+  <div id="flash"></div>
+  <div id="profundidade"></div>
+</div>
+
+<!-- título -->
+<div id="titulo" class="tela">
+  <div id="capa"></div>
+  <div class="tituloCaixa">
+    <h1>RIO <em>VERMELHO</em></h1>
+    <p class="sub">Algo grande subiu o Amazonas.</p>
+    <button data-acao="tubarao" class="bt grande">🦈 Modo Tubarão</button>
+    <button data-acao="tucuxi" class="bt grande">🚤 Modo Tucuxi</button>
+    <button data-acao="livre" class="bt">Nado livre</button>
+    <button data-acao="skins" class="bt">Tubarões <span id="totalPontos"></span></button>
+    <button data-acao="mapa" class="bt">Mapa</button>
+    <button data-acao="controles" class="bt">Controles</button>
+    <p class="rodape">Boto Vida · Conservação e Pesquisa</p>
+  </div>
+</div>
+
+<div id="controles" class="tela oculto">
+  <div class="papel">
+    <h2>Controles</h2>
+    <div class="colunas">
+      <div><h3>Tubarão</h3>
+        <p><kbd>W</kbd> nadar · <kbd>S</kbd> frear</p>
+        <p><kbd>A</kbd> <kbd>D</kbd> virar (ou o mouse)</p>
+        <p><kbd>Espaço</kbd> subir · <kbd>C</kbd> descer</p>
+        <p><kbd>Shift</kbd> arrancada (gasta fôlego)</p>
+        <p><kbd>Clique</kbd> / <kbd>F</kbd> morder</p>
+        <p>Rápido na superfície + <kbd>Espaço</kbd> = <b>salto</b> (cai em cima dos barcos)</p>
+        <p>Peixes e tartarugas recuperam a vida. Cuidado com a <b>arraia</b> e o <b>poraquê</b>.</p>
+      </div>
+      <div><h3>Tucuxi</h3>
+        <p><kbd>W</kbd> <kbd>S</kbd> motor · <kbd>A</kbd> <kbd>D</kbd> leme</p>
+        <p><kbd>Mouse</kbd> mirar · <kbd>Clique</kbd> dardo tranquilizante (Murici)</p>
+        <p><kbd>F</kbd> apito da Érica (afasta o tubarão)</p>
+        <p><kbd>R</kbd> Anderson filma (tubarão perto da superfície)</p>
+      </div>
+    </div>
+    <p><kbd>Esc</kbd> pausa · <kbd>M</kbd> som · <kbd>V</kbd> câmera</p>
+    <button class="bt" data-acao="voltar">Voltar</button>
+  </div>
+</div>
+
+<div id="skins" class="tela oculto">
+  <div class="papel largo">
+    <h2>Tubarões</h2>
+    <p class="sub2">Os pontos de todas as partidas somam e desbloqueiam novos tubarões. Total: <b id="skTotal">0</b></p>
+    <div id="skLista"></div>
+    <button class="bt" data-acao="voltarSkins">Voltar</button>
+  </div>
+</div>
+
+<div id="mapa" class="tela oculto">
+  <div class="papel mapaPapel"><canvas id="mapaTela" width="1500" height="600"></canvas>
+    <button class="bt" data-acao="fecharMapa">Fechar</button></div>
+</div>
+
+<div id="cena" class="tela oculto">
+  <div id="cFundo"></div><div id="cPerso"></div>
+  <div id="cLegenda"><b id="cNome"></b><span id="cTexto"></span></div>
+  <div id="cDica">clique ou Espaço para continuar · Esc pula</div>
+</div>
+
+<div id="pausa" class="tela oculto">
+  <div class="papel"><h2>Pausa</h2>
+    <button class="bt" data-acao="continuar">Continuar</button>
+    <button class="bt" data-acao="menu">Menu</button>
+  </div>
+</div>
+
+<div id="fim" class="tela oculto">
+  <div class="papel"><h2 id="fimTitulo"></h2><p id="fimTexto"></p>
+    <button class="bt" data-acao="menu">Menu</button>
+  </div>
+</div>
+
+<div id="carregando" class="tela"><div class="papel"><h2>Rio Vermelho</h2><p id="cargaTexto">carregando o rio…</p></div></div>
+
+<script src="js/vendor/three.min.js?v=16"></script>
+<script src="js/ceus.js?v=16"></script>
+<script src="js/glb.js?v=16"></script>
+<script src="js/ajustes.js?v=16"></script>
+<script src="js/rio.js?v=16"></script>
+<script src="js/animais.js?v=16"></script>
+<script src="js/tubarao.js?v=16"></script>
+<script src="js/barcos.js?v=16"></script>
+<script src="js/gente.js?v=16"></script>
+<script src="js/hotel.js?v=16"></script>
+<script src="js/efeitos.js?v=16"></script>
+<script src="js/audio.js?v=16"></script>
+<script src="js/dados.js?v=16"></script>
+<script src="js/jogo.js?v=16"></script>
+</body>
+</html>
